@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema = new mongoose.Schema({ student: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, subject: { type: String, required: true }, currentLevel: { type: String, required: true }, goal: { type: String, required: true }, description: String, preferredMode: { type: String, enum: ['online', 'offline', 'hybrid'], default: 'online' }, preferredSchedule: String, duration: String, status: { type: String, enum: ['pending', 'reviewing', 'approved', 'active', 'completed', 'rejected', 'cancelled'], default: 'pending' }, assignedMentor: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }, adminNote: String }, { timestamps: true });
+export default mongoose.model('MentorshipRequest', schema);

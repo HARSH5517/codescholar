@@ -1,0 +1,5 @@
+import { Router } from 'express'; import { body } from 'express-validator';
+import { register, login, me, updateProfile, changePassword } from '../controllers/authController.js'; import { protect } from '../middleware/authMiddleware.js'; import { validate } from '../middleware/validationMiddleware.js';
+const router = Router(); const email = body('email').isEmail().normalizeEmail();
+router.post('/register', [body('fullName').trim().isLength({ min: 2, max: 80 }), email, body('password').isLength({ min: 8 }), body('confirmPassword').custom((v, { req }) => v === req.body.password).withMessage('Passwords do not match'), validate], register);
+router.post('/login', [email, body('password').notEmpty(), validate], login); router.get('/me', protect, me); router.put('/profile', protect, [body('fullName').optional().trim().isLength({ min: 2 }), validate], updateProfile); router.put('/change-password', protect, [body('currentPassword').notEmpty(), body('newPassword').isLength({ min: 8 }), validate], changePassword); export default router;

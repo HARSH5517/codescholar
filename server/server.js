@@ -1,0 +1,2 @@
+import 'dotenv/config'; import app from './app.js'; import { connectDB } from './config/db.js';
+const port = process.env.PORT || 5000; if (!process.env.MONGO_URI || !process.env.JWT_SECRET) { console.error('MONGO_URI and JWT_SECRET must be configured in server/.env'); process.exit(1); } await connectDB(); const server = app.listen(port, () => console.log(`CodeScholar API running on http://localhost:${port}`)); const shutdown = () => server.close(() => process.exit(0)); process.on('SIGTERM', shutdown); process.on('SIGINT', shutdown);

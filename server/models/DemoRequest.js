@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema = new mongoose.Schema({ student: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }, name: { type: String, required: true }, email: { type: String, required: true, lowercase: true }, phone: String, course: { type: mongoose.Schema.Types.ObjectId, ref: 'Course', required: true }, preferredDate: { type: Date, required: true }, preferredTime: { type: String, required: true }, message: String, status: { type: String, enum: ['pending', 'contacted', 'scheduled', 'completed', 'rejected'], default: 'pending' }, adminNote: String }, { timestamps: true });
+export default mongoose.model('DemoRequest', schema);
